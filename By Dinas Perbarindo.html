@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Biaya Dinas Organisasi</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1117;
+    --bg2: #161b27;
+    --bg3: #1e2535;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --accent: #4f8ef7;
+    --accent2: #38bdf8;
+    --accent-glow: rgba(79,142,247,0.18);
+    --text: #f0f4ff;
+    --text2: #8b95b0;
+    --text3: #555f7a;
+    --success: #34d399;
+    --warning: #fbbf24;
+    --danger: #f87171;
+    --green: #10b981;
+    --card-radius: 14px;
+    --input-radius: 9px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0f1117 0%, #161b27 60%, #1a2040 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 2rem 0 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(79,142,247,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .logo-box {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    box-shadow: 0 0 20px rgba(79,142,247,0.3);
+  }
+  .header-text h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: var(--text);
+  }
+  .header-text p {
+    font-size: 13px;
+    color: var(--text2);
+    margin-top: 2px;
+  }
+  .header-badges {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+  }
+  .badge {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .badge-blue { background: rgba(79,142,247,0.15); color: var(--accent); border: 1px solid rgba(79,142,247,0.25); }
+  .badge-green { background: rgba(52,211,153,0.12); color: var(--success); border: 1px solid rgba(52,211,153,0.2); }
+
+  /* LAYOUT */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  /* STEP INDICATOR */
+  .steps {
+    display: flex;
+    gap: 0;
+    margin-bottom: 2rem;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .step {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 12px;
+    color: var(--text3);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-right: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+  .step:last-child { border-right: none; }
+  .step-num {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--bg3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+    border: 1px solid var(--border2);
+    transition: all 0.2s;
+  }
+  .step.active { color: var(--accent); }
+  .step.active .step-num { background: var(--accent); color: white; border-color: var(--accent); box-shadow: 0 0 8px rgba(79,142,247,0.4); }
+  .step.done { color: var(--success); }
+  .step.done .step-num { background: rgba(52,211,153,0.15); color: var(--success); border-color: rgba(52,211,153,0.3); }
+
+  /* CARDS */
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: var(--border2); }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-icon {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .icon-blue { background: rgba(79,142,247,0.12); }
+  .icon-green { background: rgba(52,211,153,0.10); }
+  .icon-amber { background: rgba(251,191,36,0.10); }
+  .icon-purple { background: rgba(167,139,250,0.10); }
+  .icon-cyan { background: rgba(56,189,248,0.10); }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.1px;
+  }
+  .card-sub {
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 1px;
+  }
+
+  /* GRID */
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .full { grid-column: 1 / -1; }
+
+  /* FIELDS */
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text2);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  input, select, textarea {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--input-radius);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 10px 12px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(79,142,247,0.12);
+  }
+  input::placeholder, textarea::placeholder { color: var(--text3); }
+  input[readonly] {
+    background: rgba(255,255,255,0.03);
+    color: var(--accent2);
+    border-color: rgba(56,189,248,0.15);
+    cursor: not-allowed;
+  }
+  textarea { resize: vertical; min-height: 72px; }
+  select { cursor: pointer; }
+  select option { background: var(--bg2); }
+
+  .input-wrap { position: relative; }
+  .input-pre {
+    position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+    font-size: 12px; color: var(--text3); pointer-events: none; font-weight: 500;
+  }
+  .input-suf {
+    position: absolute; right: 11px; top: 50%; transform: translateY(-50%);
+    font-size: 12px; color: var(--text3); pointer-events: none; font-weight: 500;
+  }
+  .input-wrap input { padding-left: 30px; }
+  .input-wrap.suf input { padding-right: 36px; padding-left: 12px; }
+  .field-note {
+    font-size: 11px;
+    color: var(--text3);
+    margin-top: 2px;
+  }
+
+  /* ROUTE VISUAL */
+  .route-strip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    background: rgba(79,142,247,0.05);
+    border: 1px solid rgba(79,142,247,0.12);
+    border-radius: var(--input-radius);
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text2);
+  }
+  .rdot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex-shrink: 0; box-shadow: 0 0 6px rgba(79,142,247,0.5); }
+  .rdot.end { background: var(--success); box-shadow: 0 0 6px rgba(52,211,153,0.5); }
+  .rline {
+    flex: 1; height: 1px; background: var(--border2); position: relative;
+  }
+  .rline::after {
+    content: '';
+    position: absolute; right: -1px; top: -5px;
+    border-left: 7px solid var(--border2);
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+  }
+  .rline-label {
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+    font-size: 11px; white-space: nowrap;
+    background: rgba(79,142,247,0.15); color: var(--accent);
+    padding: 1px 8px; border-radius: 99px;
+    font-weight: 600;
+  }
+  .rlocation { color: var(--text); font-weight: 500; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 1.25rem 0; }
+
+  /* SUMMARY CARD */
+  .summary-card {
+    background: linear-gradient(135deg, #161b27 0%, #1a2040 100%);
+    border: 1px solid rgba(79,142,247,0.2);
+    border-radius: var(--card-radius);
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .summary-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  .sum-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+  .sum-item {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .sum-item-label {
+    font-size: 11px;
+    color: var(--text3);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sum-item-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .sum-item-val.blue { color: var(--accent); }
+  .sum-item-val.green { color: var(--success); }
+  .sum-item-val.amber { color: var(--warning); }
+
+  .sum-detail { margin-bottom: 1.25rem; }
+  .sum-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sum-row:last-child { border-bottom: none; }
+  .sum-row-label { color: var(--text2); display: flex; align-items: center; gap: 6px; }
+  .sum-row-val { font-weight: 500; color: var(--text); font-family: 'Syne', sans-serif; font-size: 13px; }
+  .sum-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(79,142,247,0.08);
+    border: 1px solid rgba(79,142,247,0.15);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 1rem;
+  }
+  .sum-total-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .sum-total-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+    text-shadow: 0 0 20px rgba(79,142,247,0.3);
+  }
+
+  /* TANDA TANGAN */
+  .ttd-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .ttd-box {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+  }
+  .ttd-label { font-size: 12px; color: var(--text2); font-weight: 500; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .ttd-area {
+    height: 72px;
+    border-bottom: 1px dashed var(--border2);
+    margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; color: var(--text3);
+  }
+  .ttd-box input { text-align: center; font-size: 13px; }
+
+  /* ALERT */
+  .alert {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 10px;
+    display: none;
+    align-items: center;
+    gap: 8px;
+  }
+  .alert.show { display: flex; }
+  .alert-warn { background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.2); color: var(--warning); }
+  .alert-success { background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.2); color: var(--success); }
+  .alert-error { background: rgba(248,113,113,0.08); border: 1px solid rgba(248,113,113,0.2); color: var(--danger); }
+
+  /* BUTTONS */
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+  .btn {
+    padding: 11px 20px;
+    border-radius: 9px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.18s;
+    border: 1px solid transparent;
+    outline: none;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    flex: 1;
+    justify-content: center;
+    min-width: 160px;
+    box-shadow: 0 0 20px rgba(79,142,247,0.25);
+  }
+  .btn-primary:hover { background: #6aa0ff; box-shadow: 0 0 28px rgba(79,142,247,0.4); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .btn-success {
+    background: rgba(52,211,153,0.12);
+    color: var(--success);
+    border-color: rgba(52,211,153,0.2);
+    flex: 1;
+    justify-content: center;
+    min-width: 160px;
+  }
+  .btn-success:hover { background: rgba(52,211,153,0.2); }
+  .btn-ghost {
+    background: var(--bg3);
+    color: var(--text2);
+    border-color: var(--border);
+  }
+  .btn-ghost:hover { color: var(--text); border-color: var(--border2); }
+  .btn-amber {
+    background: rgba(251,191,36,0.1);
+    color: var(--warning);
+    border-color: rgba(251,191,36,0.2);
+    flex: 1;
+    justify-content: center;
+    min-width: 160px;
+  }
+  .btn-amber:hover { background: rgba(251,191,36,0.18); }
+
+  /* GAS TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    z-index: 100;
+    max-width: 340px;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast-icon { font-size: 18px; flex-shrink: 0; }
+  .toast-msg { flex: 1; }
+  .toast-msg strong { display: block; font-weight: 500; margin-bottom: 2px; }
+  .toast-msg span { font-size: 12px; color: var(--text2); }
+
+  /* GAS CONFIG PANEL */
+  .gas-panel {
+    background: var(--bg2);
+    border: 1px solid rgba(251,191,36,0.18);
+    border-radius: var(--card-radius);
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .gas-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; }
+  .gas-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warning); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.4} }
+  .gas-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600; color: var(--warning); }
+  .gas-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    padding: 8px 12px;
+    border-radius: 7px;
+    margin-top: 10px;
+  }
+  .gas-status.connected { background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.15); color: var(--success); }
+  .gas-status.disconnected { background: rgba(251,191,36,0.07); border: 1px solid rgba(251,191,36,0.15); color: var(--warning); }
+  .spinner {
+    width: 14px; height: 14px;
+    border: 2px solid rgba(79,142,247,0.2);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    display: none;
+    flex-shrink: 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* PRINT */
+  @media print {
+    body { background: white; color: black; }
+    .header { background: white; border-bottom: 2px solid #000; }
+    .header-text h1 { color: black; }
+    .header-text p { color: #555; }
+    .logo-box { background: #1a56db; box-shadow: none; }
+    .btn-row, .gas-panel, .steps, .no-print { display: none !important; }
+    .card, .summary-card {
+      background: white; border: 1px solid #ddd;
+      box-shadow: none;
+      break-inside: avoid;
+    }
+    .card-title { color: black; }
+    label { color: #555; }
+    input, select, textarea { background: white; color: black; border: 1px solid #ccc; }
+    input[readonly] { background: #f5f7ff; color: #1a56db; }
+    .sum-total-row { background: #eff6ff; border-color: #bfdbfe; }
+    .sum-total-val { color: #1a56db; text-shadow: none; }
+    .ttd-area { border-bottom: 1px dashed #aaa; }
+    .container { padding: 1rem; }
+    .route-strip { background: #f0f7ff; border-color: #bfdbfe; color: #555; }
+    :root { --text: #111; --text2: #444; --text3: #888; --bg2: white; --bg3: #f9fafb; --border: #e5e7eb; --border2: #d1d5db; --accent: #1a56db; }
+  }
+
+  @media (max-width: 640px) {
+    .g2, .g3, .g4, .ttd-grid { grid-template-columns: 1fr; }
+    .steps { flex-wrap: wrap; }
+    .step { font-size: 11px; }
+    .container { padding: 1rem; }
+    .sum-grid { grid-template-columns: 1fr; }
+    .header-badges { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-box">🏢</div>
+    <div class="header-text">
+      <h1>Form Biaya Dinas Organisasi</h1>
+      <p>Perhitungan otomatis BBM, tol, uang saku &amp; komponen perjalanan dinas</p>
+    </div>
+    <div class="header-badges no-print">
+      <span class="badge badge-blue">Auto-Hitung</span>
+      <span class="badge badge-green">GAS Ready</span>
+    </div>
+  </div>
+</div>
+
+<!-- CONTAINER -->
+<div class="container">
+
+  <!-- STEPS -->
+  <div class="steps no-print" id="stepBar">
+    <div class="step active" id="s1"><span class="step-num">1</span> Identitas</div>
+    <div class="step" id="s2"><span class="step-num">2</span> Rute &amp; Jarak</div>
+    <div class="step" id="s3"><span class="step-num">3</span> BBM</div>
+    <div class="step" id="s4"><span class="step-num">4</span> Biaya Lain</div>
+    <div class="step" id="s5"><span class="step-num">5</span> Ringkasan</div>
+    <div class="step" id="s6"><span class="step-num">6</span> Persetujuan</div>
+  </div>
+
+  <!-- GAS CONFIG -->
+  <div class="gas-panel no-print" id="gasPanel">
+    <div class="gas-header">
+      <div class="gas-dot"></div>
+      <span class="gas-title">⚡ Google Apps Script — Simpan ke Spreadsheet</span>
+    </div>
+    <div class="field">
+      <label>URL Web App (dari GAS Deploy)</label>
+      <input type="url" id="gasUrl" placeholder="https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec" oninput="checkGas()">
+    </div>
+    <div id="gasStatusBox" class="gas-status disconnected" style="margin-top:10px">
+      <span>⚠️</span>
+      <span>Belum terhubung — masukkan URL Web App GAS Anda di atas</span>
+    </div>
+    <details style="margin-top:12px">
+      <summary style="font-size:12px;color:var(--text3);cursor:pointer;user-select:none">📋 Cara setup Google Apps Script</summary>
+      <div style="margin-top:10px;font-size:12px;color:var(--text2);line-height:1.8;background:var(--bg3);border-radius:8px;padding:12px;border:1px solid var(--border)">
+        <strong style="color:var(--text)">1.</strong> Buka <a href="https://script.google.com" target="_blank" style="color:var(--accent)">script.google.com</a> → Proyek baru<br>
+        <strong style="color:var(--text)">2.</strong> Buat Google Spreadsheet baru, copy ID-nya dari URL<br>
+        <strong style="color:var(--text)">3.</strong> Paste kode GAS di bawah ini ke editor, ganti <code style="background:var(--bg);padding:1px 5px;border-radius:4px;color:var(--accent2)">SHEET_ID</code> dengan ID spreadsheet Anda<br>
+        <strong style="color:var(--text)">4.</strong> Deploy → New deployment → Web App → Execute as: Me → Who has access: Anyone<br>
+        <strong style="color:var(--text)">5.</strong> Copy URL dan paste di field di atas
+        <div style="margin-top:10px;background:var(--bg);border-radius:6px;padding:10px;font-family:monospace;font-size:11px;color:var(--accent2);white-space:pre;overflow-x:auto">const SHEET_ID = 'GANTI_DENGAN_ID_SPREADSHEET';
+
+function doPost(e) {
+  try {
+    const data = JSON.parse(e.postData.contents);
+    const ss = SpreadsheetApp.openById(SHEET_ID);
+    let sheet = ss.getSheetByName('Dinas') || ss.insertSheet('Dinas');
+    
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow([
+        'No','Tanggal Submit','Nama','Jabatan','Tgl Berangkat','Tgl Kembali',
+        'Keperluan','Asal','Tujuan','Jarak OW (km)','Jarak PP (km)','Hari',
+        'Konsumsi (km/L)','Harga BBM','Biaya BBM','Biaya Tol','Parkir',
+        'Uang Saku/Hari','Total Uang Saku','Penginapan/Malam','Total Penginapan',
+        'Makan/Hari','Total Makan','Lain-lain','TOTAL','Catatan',
+        'TTD Pemohon','TTD Bendahara','TTD Ketua'
+      ]);
+    }
+    
+    const no = sheet.getLastRow();
+    sheet.appendRow([
+      no, new Date().toLocaleString('id-ID'), data.nama, data.jabatan,
+      data.tglMulai, data.tglSelesai, data.keperluan,
+      data.asal, data.tujuan, data.jarakOw, data.jarakPp, data.hari,
+      data.konsumsi, data.hargaBbm, data.biayaBbm, data.biayaTol,
+      data.biayaParkir, data.uangSaku, data.totalSaku,
+      data.penginapan, data.totalPenginapan,
+      data.konsumsiMakan, data.totalMakan, data.lain, data.total,
+      data.catatan, data.ttdPemohon, data.ttdBendahara, data.ttdKetua
+    ]);
+    
+    return ContentService.createTextOutput(
+      JSON.stringify({status:'ok', row: no})
+    ).setMimeType(ContentService.MimeType.JSON);
+    
+  } catch(err) {
+    return ContentService.createTextOutput(
+      JSON.stringify({status:'error', message: err.toString()})
+    ).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doGet(e) {
+  return ContentService.createTextOutput(
+    JSON.stringify({status:'ok', message:'GAS Biaya Dinas siap!'})
+  ).setMimeType(ContentService.MimeType.JSON);
+}</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 1. IDENTITAS -->
+  <div class="card" id="cardIdentitas">
+    <div class="card-header">
+      <div class="card-icon icon-blue">👤</div>
+      <div>
+        <div class="card-title">Identitas &amp; Keperluan Dinas</div>
+        <div class="card-sub">Data pemohon dan tujuan perjalanan dinas</div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="field">
+        <label>Nama Lengkap <span style="color:var(--danger)">*</span></label>
+        <input type="text" id="nama" placeholder="Nama lengkap pemohon" oninput="updateStep()">
+      </div>
+      <div class="field">
+        <label>Jabatan / Divisi <span style="color:var(--danger)">*</span></label>
+        <input type="text" id="jabatan" placeholder="Jabatan di organisasi" oninput="updateStep()">
+      </div>
+      <div class="field">
+        <label>Tanggal Berangkat <span style="color:var(--danger)">*</span></label>
+        <input type="date" id="tgl_mulai" oninput="hitungHari()">
+      </div>
+      <div class="field">
+        <label>Tanggal Kembali <span style="color:var(--danger)">*</span></label>
+        <input type="date" id="tgl_selesai" oninput="hitungHari()">
+      </div>
+      <div class="field">
+        <label>Kendaraan yang Digunakan</label>
+        <select id="kendaraan" onchange="setKonsumsiDefault()">
+          <option value="">— Pilih kendaraan —</option>
+          <option value="motor">🏍️ Sepeda Motor (±40 km/L)</option>
+          <option value="mobil_bensin">🚗 Mobil Bensin (±12 km/L)</option>
+          <option value="mobil_diesel">🚙 Mobil Diesel (±14 km/L)</option>
+          <option value="avanza">🚐 Avanza/Xenia (±14 km/L)</option>
+          <option value="innova">🚘 Innova/Fortuner (±11 km/L)</option>
+          <option value="lainnya">Lainnya</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Jenis BBM</label>
+        <select id="jenisBbm" onchange="setHargaBbm()">
+          <option value="">— Pilih jenis BBM —</option>
+          <option value="pertalite">Pertalite (Rp 10.000/L)</option>
+          <option value="pertamax">Pertamax (Rp 13.900/L)</option>
+          <option value="pertamax_turbo">Pertamax Turbo (Rp 14.400/L)</option>
+          <option value="solar">Solar (Rp 6.800/L)</option>
+          <option value="dexlite">Dexlite (Rp 15.000/L)</option>
+          <option value="custom">Custom / Lainnya</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label>Keperluan / Tujuan Dinas <span style="color:var(--danger)">*</span></label>
+        <textarea id="keperluan" placeholder="Jelaskan tujuan &amp; keperluan perjalanan dinas secara singkat..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. RUTE -->
+  <div class="card" id="cardRute">
+    <div class="card-header">
+      <div class="card-icon icon-cyan">🗺️</div>
+      <div>
+        <div class="card-title">Rute Perjalanan</div>
+        <div class="card-sub">Asal, tujuan dan jarak tempuh</div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="field">
+        <label>Kota / Lokasi Asal <span style="color:var(--danger)">*</span></label>
+        <input type="text" id="asal" placeholder="Contoh: Semarang" oninput="updateRoute(); updateStep()">
+      </div>
+      <div class="field">
+        <label>Kota / Lokasi Tujuan <span style="color:var(--danger)">*</span></label>
+        <input type="text" id="tujuan" placeholder="Contoh: Jakarta" oninput="updateRoute(); updateStep()">
+      </div>
+    </div>
+
+    <div class="route-strip" id="routeStrip">
+      <div class="rdot"></div>
+      <div class="rline">
+        <span class="rline-label" id="rDistLabel">— km</span>
+      </div>
+      <div class="rdot end"></div>
+      <span id="rText" style="color:var(--text3);font-size:12px">Isi asal &amp; tujuan di atas</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="g3">
+      <div class="field">
+        <label>Jarak Satu Arah (km) <span style="color:var(--danger)">*</span></label>
+        <div class="input-wrap suf">
+          <input type="number" id="jarak_ow" placeholder="0" min="0" oninput="hitung()">
+          <span class="input-suf">km</span>
+        </div>
+        <div class="field-note">Masukkan jarak satu arah</div>
+      </div>
+      <div class="field">
+        <label>Jarak PP (pulang-pergi)</label>
+        <div class="input-wrap suf">
+          <input type="number" id="jarak_pp" placeholder="0" readonly>
+          <span class="input-suf">km</span>
+        </div>
+        <div class="field-note">Otomatis = 2 × satu arah</div>
+      </div>
+      <div class="field">
+        <label>Jumlah Hari Dinas</label>
+        <div class="input-wrap suf">
+          <input type="number" id="hari" placeholder="1" min="1" value="1" oninput="hitung()">
+          <span class="input-suf">hari</span>
+        </div>
+        <div class="field-note">Otomatis dari tanggal</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. BBM -->
+  <div class="card" id="cardBbm">
+    <div class="card-header">
+      <div class="card-icon icon-amber">⛽</div>
+      <div>
+        <div class="card-title">Perhitungan BBM</div>
+        <div class="card-sub">Konsumsi × jarak ÷ harga</div>
+      </div>
+    </div>
+    <div class="g4">
+      <div class="field">
+        <label>Konsumsi BBM</label>
+        <div class="input-wrap suf">
+          <input type="number" id="konsumsi" placeholder="10" min="0.1" value="10" step="0.5" oninput="hitung()">
+          <span class="input-suf">km/L</span>
+        </div>
+        <div class="field-note">Km per liter rata-rata</div>
+      </div>
+      <div class="field">
+        <label>Harga BBM / Liter</label>
+        <div class="input-wrap">
+          <span class="input-pre">Rp</span>
+          <input type="number" id="harga_bbm" placeholder="10000" min="0" value="10000" oninput="hitung()">
+        </div>
+      </div>
+      <div class="field">
+        <label>Kebutuhan BBM</label>
+        <div class="input-wrap suf">
+          <input type="number" id="bbm_liter" placeholder="0" readonly>
+          <span class="input-suf">L</span>
+        </div>
+        <div class="field-note">Jarak PP ÷ konsumsi</div>
+      </div>
+      <div class="field">
+        <label>Biaya BBM Total</label>
+        <div class="input-wrap">
+          <span class="input-pre">Rp</span>
+          <input type="text" id="bbm_total_display" placeholder="0" readonly>
+        </div>
+        <div class="field-note">Liter × harga/L</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. BIAYA LAIN -->
+  <div class="card" id="cardBiaya">
+    <div class="card-header">
+      <div class="card-icon icon-green">💼</div>
+      <div>
+        <div class="card-title">Komponen Biaya Perjalanan</div>
+        <div class="card-sub">Tol, uang saku, penginapan &amp; lainnya</div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="field">
+        <label>Biaya Tol (PP)</label>
+        <div class="input-wrap">
+          <span class="input-pre">Rp</span>
+          <input type="number" id="tol" placeholder="0" min="0" value="0" oninput="hitung()">
+        </div>
+        <div class="field-note">Total tol pulang-pergi sudah termasuk</div>
+      </div>
+      <div class="field">
+        <label>Parkir / Retribusi</label>
+        <div class="input-wrap">
+          <span class="input-pre">Rp</span>
+          <input type="number" id="parkir" placeholder="0" min="0" value="0" oninput="hitung()">
+        </div>
+        <div class="field-note">Total biaya parkir &amp; retribusi</div>
+      </div>
+      <div class="field">
+        <label>Uang Saku per Hari</label>
+        <div class="input-wrap">
+          <span class="input-pre">Rp</span>
+          <input type="number" id="uang_saku" placeholder="0" min="0" value="0" oninput="hitung()">
+        </div>
+        <div class="field-note">Dikali jumlah hari otomatis</div>
+      </div>
+      <div class="field">
+        <label>Penginapan per Malam</label>
+        <div class="input-wrap">
+          <span class="input-pre">Rp</span>
+          <input type="number" id="penginapan" placeholder="0" min="0" value="0" oninput="hitung()">
+        </div>
+        <div class="field-note">Dikali (hari − 1) jika &gt; 1 hari</div>
+      </div>
+      <div class="field">
+        <label>Konsumsi / Makan per Hari</label>
+        <div class="input-wrap">
+          <span class="input-pre">Rp</span>
+          <input type="number" id="konsumsi_makan" placeholder="0" min="0" value="0" oninput="hitung()">
+        </div>
+        <div class="field-note">Dikali jumlah hari</div>
+      </div>
+      <div class="field">
+        <label>Biaya Lain-lain</label>
+        <div class="input-wrap">
+          <span class="input-pre">Rp</span>
+          <input type="number" id="lain" placeholder="0" min="0" value="0" oninput="hitung()">
+        </div>
+        <div class="field-note">Biaya tak terduga lainnya</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. RINGKASAN -->
+  <div class="summary-card" id="cardSummary">
+    <div class="card-header" style="border-bottom-color:rgba(79,142,247,0.15)">
+      <div class="card-icon icon-blue">🧮</div>
+      <div>
+        <div class="card-title">Ringkasan Biaya Dinas</div>
+        <div class="card-sub" id="summaryMeta">—</div>
+      </div>
+      <div style="margin-left:auto">
+        <span class="badge badge-blue" id="hariPill">1 hari</span>
+      </div>
+    </div>
+
+    <!-- Metric cards -->
+    <div class="sum-grid">
+      <div class="sum-item">
+        <div class="sum-item-label">⛽ Biaya Transportasi</div>
+        <div class="sum-item-val blue" id="met_transport">Rp 0</div>
+      </div>
+      <div class="sum-item">
+        <div class="sum-item-label">💰 Uang Saku Total</div>
+        <div class="sum-item-val green" id="met_saku">Rp 0</div>
+      </div>
+      <div class="sum-item">
+        <div class="sum-item-label">🏨 Akomodasi &amp; Makan</div>
+        <div class="sum-item-val amber" id="met_akomodasi">Rp 0</div>
+      </div>
+      <div class="sum-item">
+        <div class="sum-item-label">📋 Biaya Lain-lain</div>
+        <div class="sum-item-val" id="met_lain">Rp 0</div>
+      </div>
+    </div>
+
+    <!-- Detail rows -->
+    <div class="sum-detail">
+      <div class="sum-row">
+        <span class="sum-row-label">⛽ Biaya BBM</span>
+        <span class="sum-row-val" id="res_bbm">Rp 0</span>
+      </div>
+      <div class="sum-row">
+        <span class="sum-row-label">🛣️ Biaya Tol (PP)</span>
+        <span class="sum-row-val" id="res_tol">Rp 0</span>
+      </div>
+      <div class="sum-row">
+        <span class="sum-row-label">🅿️ Parkir / Retribusi</span>
+        <span class="sum-row-val" id="res_parkir">Rp 0</span>
+      </div>
+      <div class="sum-row">
+        <span class="sum-row-label">💵 Uang Saku (<span id="hariSaku">1</span> hari)</span>
+        <span class="sum-row-val" id="res_saku">Rp 0</span>
+      </div>
+      <div class="sum-row">
+        <span class="sum-row-label">🏨 Penginapan (<span id="malamPenginapan">0</span> malam)</span>
+        <span class="sum-row-val" id="res_penginapan">Rp 0</span>
+      </div>
+      <div class="sum-row">
+        <span class="sum-row-label">🍱 Konsumsi / Makan</span>
+        <span class="sum-row-val" id="res_makan">Rp 0</span>
+      </div>
+      <div class="sum-row">
+        <span class="sum-row-label">📌 Lain-lain</span>
+        <span class="sum-row-val" id="res_lain">Rp 0</span>
+      </div>
+    </div>
+
+    <div class="sum-total-row">
+      <span class="sum-total-label">💼 Total Biaya Perjalanan Dinas</span>
+      <span class="sum-total-val" id="res_total">Rp 0</span>
+    </div>
+
+    <div class="alert alert-warn" id="alertMsg"></div>
+  </div>
+
+  <!-- CATATAN -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-purple">📝</div>
+      <div>
+        <div class="card-title">Catatan Tambahan</div>
+        <div class="card-sub">Keterangan, lampiran atau informasi tambahan</div>
+      </div>
+    </div>
+    <div class="field">
+      <label>Catatan</label>
+      <textarea id="catatan" placeholder="Catatan khusus, informasi lampiran, atau keterangan tambahan yang perlu diketahui..."></textarea>
+    </div>
+  </div>
+
+  <!-- 6. TANDA TANGAN -->
+  <div class="card" id="cardTtd">
+    <div class="card-header">
+      <div class="card-icon icon-purple">✍️</div>
+      <div>
+        <div class="card-title">Persetujuan &amp; Tanda Tangan</div>
+        <div class="card-sub">Tanda tangan pemohon dan pejabat yang berwenang</div>
+      </div>
+    </div>
+    <div class="ttd-grid">
+      <div class="ttd-box">
+        <div class="ttd-label">Pemohon</div>
+        <div class="ttd-area">tanda tangan</div>
+        <input type="text" id="ttd_pemohon" placeholder="Nama &amp; tanda tangan">
+      </div>
+      <div class="ttd-box">
+        <div class="ttd-label">Bendahara</div>
+        <div class="ttd-area">tanda tangan</div>
+        <input type="text" id="ttd_bendahara" placeholder="Nama &amp; tanda tangan">
+      </div>
+      <div class="ttd-box">
+        <div class="ttd-label">Ketua / Pimpinan</div>
+        <div class="ttd-area">tanda tangan</div>
+        <input type="text" id="ttd_ketua" placeholder="Nama &amp; tanda tangan">
+      </div>
+    </div>
+    <div style="margin-top:14px;font-size:12px;color:var(--text3);text-align:center">
+      Dengan menandatangani form ini, semua pihak menyetujui rincian biaya dinas yang tercantum di atas.
+    </div>
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="btn-row no-print">
+    <button class="btn btn-ghost" onclick="resetForm()">🔄 Reset Form</button>
+    <button class="btn btn-amber" onclick="cetakPdf()">🖨️ Cetak / PDF</button>
+    <button class="btn btn-success" onclick="simpanGas()" id="btnGas" disabled>⚡ Simpan ke Spreadsheet</button>
+    <button class="btn btn-primary" onclick="kirimDanCetak()">📤 Kirim &amp; Cetak</button>
+  </div>
+
+  <div class="alert alert-success" id="successAlert" style="margin-top:12px"></div>
+  <div class="alert alert-error" id="errorAlert" style="margin-top:12px"></div>
+
+</div><!-- /container -->
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon">✅</span>
+  <div class="toast-msg">
+    <strong id="toastTitle">Berhasil</strong>
+    <span id="toastSub">Data berhasil disimpan</span>
+  </div>
+  <div class="spinner" id="toastSpinner"></div>
+</div>
+
+<script>
+// ========================
+// UTILITIES
+// ========================
+function fmt(n) {
+  return 'Rp ' + Math.round(n).toLocaleString('id-ID');
+}
+function val(id) {
+  var v = parseFloat(document.getElementById(id).value);
+  return isNaN(v) ? 0 : v;
+}
+function txt(id) {
+  return document.getElementById(id).value.trim();
+}
+function set(id, v) {
+  document.getElementById(id).value = v;
+}
+function setTxt(id, v) {
+  document.getElementById(id).textContent = v;
+}
+
+function showToast(icon, title, sub, type) {
+  var t = document.getElementById('toast');
+  document.getElementById('toastIcon').textContent = icon;
+  document.getElementById('toastTitle').textContent = title;
+  document.getElementById('toastSub').textContent = sub;
+  document.getElementById('toastSpinner').style.display = (type === 'loading') ? 'block' : 'none';
+  t.classList.add('show');
+  if (type !== 'loading') {
+    setTimeout(function(){ t.classList.remove('show'); }, 3500);
+  }
+}
+function hideToast() {
+  document.getElementById('toast').classList.remove('show');
+}
+
+// ========================
+// STEP UPDATER
+// ========================
+function updateStep() {
+  var steps = [
+    { id:'s1', cond: txt('nama') && txt('jabatan') },
+    { id:'s2', cond: txt('asal') && txt('tujuan') && val('jarak_ow') > 0 },
+    { id:'s3', cond: val('konsumsi') > 0 && val('harga_bbm') > 0 },
+    { id:'s4', cond: true },
+    { id:'s5', cond: val('res_total_num') > 0 },
+    { id:'s6', cond: txt('ttd_pemohon') }
+  ];
+  steps.forEach(function(s) {
+    var el = document.getElementById(s.id);
+    el.className = 'step' + (s.cond ? ' done' : '');
+  });
+  if (txt('nama') && txt('jabatan')) {
+    document.getElementById('s1').className = 'step done';
+  }
+}
+
+// ========================
+// ROUTE VISUAL
+// ========================
+function updateRoute() {
+  var asal = txt('asal');
+  var tujuan = txt('tujuan');
+  var jow = val('jarak_ow');
+  var rText = document.getElementById('rText');
+  var rDist = document.getElementById('rDistLabel');
+
+  if (asal && tujuan) {
+    rText.style.color = 'var(--text)';
+    rText.textContent = asal + '  →  ' + tujuan + (jow ? '  (PP: ' + (jow*2) + ' km)' : '');
+    rDist.textContent = jow ? jow + ' km' : '—';
+  } else {
+    rText.style.color = 'var(--text3)';
+    rText.textContent = 'Isi asal & tujuan di atas';
+    rDist.textContent = '—';
+  }
+}
+
+// ========================
+// KENDARAAN & BBM PRESET
+// ========================
+function setKonsumsiDefault() {
+  var map = { motor: 40, mobil_bensin: 12, mobil_diesel: 14, avanza: 14, innova: 11, lainnya: 10 };
+  var k = document.getElementById('kendaraan').value;
+  if (map[k]) { set('konsumsi', map[k]); hitung(); }
+}
+function setHargaBbm() {
+  var map = { pertalite: 10000, pertamax: 13900, pertamax_turbo: 14400, solar: 6800, dexlite: 15000, custom: '' };
+  var j = document.getElementById('jenisBbm').value;
+  if (j && map[j] !== undefined) { set('harga_bbm', map[j]); hitung(); }
+}
+
+// ========================
+// HITUNG HARI DARI TANGGAL
+// ========================
+function hitungHari() {
+  var mulai = document.getElementById('tgl_mulai').value;
+  var selesai = document.getElementById('tgl_selesai').value;
+  if (mulai && selesai) {
+    var d1 = new Date(mulai), d2 = new Date(selesai);
+    var diff = Math.round((d2 - d1) / (1000*60*60*24));
+    if (diff >= 0) {
+      set('hari', diff + 1);
+      hitung();
+    }
+  }
+}
+
+// ========================
+// HITUNG UTAMA
+// ========================
+var _total = 0;
+
+function hitung() {
+  var jow = val('jarak_ow');
+  var jpp = jow * 2;
+  set('jarak_pp', jpp);
+
+  var konsumsi = val('konsumsi') || 1;
+  var harga_bbm = val('harga_bbm');
+  var hari = val('hari') || 1;
+
+  var liter = jpp / konsumsi;
+  document.getElementById('bbm_liter').value = liter.toFixed(2);
+
+  var biaya_bbm = liter * harga_bbm;
+  document.getElementById('bbm_total_display').value = Math.round(biaya_bbm).toLocaleString('id-ID');
+
+  var biaya_tol = val('tol');
+  var biaya_parkir = val('parkir');
+  var biaya_saku = val('uang_saku') * hari;
+  var malam = hari > 1 ? hari - 1 : 0;
+  var biaya_penginapan = val('penginapan') * malam;
+  var biaya_makan = val('konsumsi_makan') * hari;
+  var biaya_lain = val('lain');
+
+  var biaya_transport = biaya_bbm + biaya_tol + biaya_parkir;
+  var biaya_akomodasi = biaya_penginapan + biaya_makan;
+  var total = biaya_transport + biaya_saku + biaya_akomodasi + biaya_lain;
+  _total = total;
+
+  setTxt('res_bbm', fmt(biaya_bbm));
+  setTxt('res_tol', fmt(biaya_tol));
+  setTxt('res_parkir', fmt(biaya_parkir));
+  setTxt('res_saku', fmt(biaya_saku));
+  setTxt('res_penginapan', fmt(biaya_penginapan));
+  setTxt('res_makan', fmt(biaya_makan));
+  setTxt('res_lain', fmt(biaya_lain));
+  setTxt('res_total', fmt(total));
+
+  setTxt('met_transport', fmt(biaya_transport));
+  setTxt('met_saku', fmt(biaya_saku));
+  setTxt('met_akomodasi', fmt(biaya_akomodasi));
+  setTxt('met_lain', fmt(biaya_lain));
+
+  setTxt('hariPill', hari + ' hari');
+  setTxt('hariSaku', hari);
+  setTxt('malamPenginapan', malam);
+
+  var asal = txt('asal'), tujuan = txt('tujuan'), nama = txt('nama');
+  if (nama && asal && tujuan) {
+    setTxt('summaryMeta', nama + ' — ' + asal + ' → ' + tujuan + ' (' + jpp + ' km PP)');
+  } else {
+    setTxt('summaryMeta', '—');
+  }
+
+  var alert = document.getElementById('alertMsg');
+  if (jow > 0 && konsumsi > 0 && harga_bbm === 0) {
+    alert.textContent = '⚠️ Harga BBM belum diisi — biaya BBM belum terhitung dengan benar.';
+    alert.className = 'alert alert-warn show';
+  } else {
+    alert.className = 'alert alert-warn';
+  }
+
+  updateRoute();
+  updateStep();
+}
+
+// ========================
+// GAS CHECK
+// ========================
+function checkGas() {
+  var url = txt('gasUrl');
+  var btn = document.getElementById('btnGas');
+  var box = document.getElementById('gasStatusBox');
+
+  if (url.startsWith('https://script.google.com/macros/s/')) {
+    btn.disabled = false;
+    box.className = 'gas-status connected';
+    box.innerHTML = '<span>✅</span><span>URL terdeteksi — siap mengirim data ke Spreadsheet</span>';
+  } else if (url.length > 0) {
+    btn.disabled = true;
+    box.className = 'gas-status disconnected';
+    box.innerHTML = '<span>⚠️</span><span>URL tidak valid. Harus diawali dengan <code>https://script.google.com/macros/s/</code></span>';
+  } else {
+    btn.disabled = true;
+    box.className = 'gas-status disconnected';
+    box.innerHTML = '<span>⚠️</span><span>Belum terhubung — masukkan URL Web App GAS Anda di atas</span>';
+  }
+}
+
+// ========================
+// KUMPUL DATA
+// ========================
+function kumpulData() {
+  var hari = val('hari') || 1;
+  var jow = val('jarak_ow');
+  var jpp = jow * 2;
+  var liter = jpp / (val('konsumsi') || 1);
+  var biaya_bbm = liter * val('harga_bbm');
+  var biaya_tol = val('tol');
+  var biaya_parkir = val('parkir');
+  var biaya_saku = val('uang_saku') * hari;
+  var malam = hari > 1 ? hari - 1 : 0;
+  var biaya_penginapan = val('penginapan') * malam;
+  var biaya_makan = val('konsumsi_makan') * hari;
+  var biaya_lain = val('lain');
+  var total = biaya_bbm + biaya_tol + biaya_parkir + biaya_saku + biaya_penginapan + biaya_makan + biaya_lain;
+
+  return {
+    nama: txt('nama'),
+    jabatan: txt('jabatan'),
+    tglMulai: txt('tgl_mulai'),
+    tglSelesai: txt('tgl_selesai'),
+    keperluan: txt('keperluan'),
+    asal: txt('asal'),
+    tujuan: txt('tujuan'),
+    kendaraan: txt('kendaraan') || document.getElementById('kendaraan').value,
+    jenisBbm: document.getElementById('jenisBbm').value,
+    jarakOw: jow,
+    jarakPp: jpp,
+    hari: hari,
+    konsumsi: val('konsumsi'),
+    hargaBbm: val('harga_bbm'),
+    biayaBbm: Math.round(biaya_bbm),
+    biayaTol: Math.round(biaya_tol),
+    biayaParkir: Math.round(biaya_parkir),
+    uangSaku: val('uang_saku'),
+    totalSaku: Math.round(biaya_saku),
+    penginapan: val('penginapan'),
+    totalPenginapan: Math.round(biaya_penginapan),
+    konsumsiMakan: val('konsumsi_makan'),
+    totalMakan: Math.round(biaya_makan),
+    lain: Math.round(biaya_lain),
+    total: Math.round(total),
+    catatan: txt('catatan'),
+    ttdPemohon: txt('ttd_pemohon'),
+    ttdBendahara: txt('ttd_bendahara'),
+    ttdKetua: txt('ttd_ketua')
+  };
+}
+
+// ========================
+// VALIDASI
+// ========================
+function validasi() {
+  var required = [
+    { id: 'nama', label: 'Nama Lengkap' },
+    { id: 'jabatan', label: 'Jabatan' },
+    { id: 'asal', label: 'Lokasi Asal' },
+    { id: 'tujuan', label: 'Lokasi Tujuan' },
+    { id: 'keperluan', label: 'Keperluan Dinas' }
+  ];
+  for (var i = 0; i < required.length; i++) {
+    if (!txt(required[i].id)) {
+      return required[i].label + ' wajib diisi.';
+    }
+  }
+  if (val('jarak_ow') <= 0) return 'Jarak satu arah belum diisi.';
+  return null;
+}
+
+// ========================
+// SIMPAN KE GAS
+// ========================
+async function simpanGas() {
+  var err = validasi();
+  if (err) {
+    showToast('⚠️', 'Validasi Gagal', err, 'warn');
+    return;
+  }
+
+  var url = txt('gasUrl');
+  if (!url) {
+    showToast('⚠️', 'URL GAS Belum Diisi', 'Masukkan URL Web App GAS terlebih dahulu', 'warn');
+    return;
+  }
+
+  var data = kumpulData();
+  var btn = document.getElementById('btnGas');
+  btn.disabled = true;
+  showToast('⏳', 'Mengirim data...', 'Sedang menyimpan ke Google Spreadsheet', 'loading');
+
+  try {
+    var res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    var json = await res.json();
+    hideToast();
+
+    if (json.status === 'ok') {
+      showToast('✅', 'Berhasil Disimpan!', 'Data dinas row #' + (json.row || '?') + ' tersimpan di Spreadsheet', 'success');
+      var sa = document.getElementById('successAlert');
+      sa.textContent = '✅ Data berhasil disimpan ke Google Spreadsheet (baris #' + (json.row || '?') + ')';
+      sa.className = 'alert alert-success show';
+      setTimeout(function(){ sa.className = 'alert alert-success'; }, 5000);
+    } else {
+      throw new Error(json.message || 'Error tidak diketahui');
+    }
+  } catch(e) {
+    hideToast();
+    showToast('❌', 'Gagal Mengirim', e.message || 'Cek URL GAS & koneksi internet', 'error');
+    var ea = document.getElementById('errorAlert');
+    ea.textContent = '❌ Gagal: ' + (e.message || 'Koneksi bermasalah. Cek URL GAS Anda.');
+    ea.className = 'alert alert-error show';
+    setTimeout(function(){ ea.className = 'alert alert-error'; }, 6000);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// ========================
+// CETAK / PDF
+// ========================
+function cetakPdf() {
+  window.print();
+}
+
+// ========================
+// KIRIM & CETAK
+// ========================
+async function kirimDanCetak() {
+  var err = validasi();
+  if (err) {
+    showToast('⚠️', 'Validasi Gagal', err, 'warn');
+    return;
+  }
+  var url = txt('gasUrl');
+  if (url && url.startsWith('https://script.google.com')) {
+    await simpanGas();
+  }
+  setTimeout(function(){ window.print(); }, 800);
+}
+
+// ========================
+// RESET
+// ========================
+function resetForm() {
+  if (!confirm('Reset semua isian? Data yang belum disimpan akan hilang.')) return;
+  var ids = [
+    'nama','jabatan','tgl_mulai','tgl_selesai','keperluan','asal','tujuan',
+    'jarak_ow','uang_saku','tol','parkir','penginapan','konsumsi_makan','lain',
+    'catatan','ttd_pemohon','ttd_bendahara','ttd_ketua',
+    'bbm_liter','bbm_total_display','jarak_pp'
+  ];
+  ids.forEach(function(id){ set(id, ''); });
+  document.getElementById('hari').value = 1;
+  document.getElementById('konsumsi').value = 10;
+  document.getElementById('harga_bbm').value = 10000;
+  document.getElementById('kendaraan').value = '';
+  document.getElementById('jenisBbm').value = '';
+  document.getElementById('successAlert').className = 'alert alert-success';
+  document.getElementById('errorAlert').className = 'alert alert-error';
+  hitung();
+  showToast('🔄', 'Form direset', 'Semua isian telah dikosongkan', 'success');
+}
+
+// ========================
+// INIT
+// ========================
+(function(){
+  var today = new Date();
+  var pad = function(n){ return n < 10 ? '0'+n : n; };
+  var todayStr = today.getFullYear() + '-' + pad(today.getMonth()+1) + '-' + pad(today.getDate());
+  document.getElementById('tgl_mulai').value = todayStr;
+  document.getElementById('tgl_selesai').value = todayStr;
+  hitung();
+})();
+</script>
+</body>
+</html>
